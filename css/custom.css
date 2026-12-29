@@ -1,0 +1,353 @@
+/* =========================================================
+   像素旅人 - Butterfly 5.7.3 全站自定义样式
+   ---------------------------------------------------------
+   视觉主题：未来科技 × 像素冒险 × 星空毛玻璃
+
+   设计原则：
+   1. 蓝紫色作为全站主题色
+   2. 首页文章卡片使用明显的半透明玻璃效果
+   3. 文章详情页和侧边栏适当提高不透明度
+   4. 保留 Butterfly 原生布局和交互
+   5. 统一圆角、边框、阴影和悬停动画
+
+   图片资源：
+   source/img/background.jpg
+   source/img/banner.jpg
+   source/img/avatar.png
+   ========================================================= */
+
+/* =========================================================
+   01. 全局变量
+   ========================================================= */
+
+:root {
+  /* 主题色 */
+  --pixel-primary: #6878e8;
+  --pixel-primary-light: #8794ff;
+  --pixel-primary-dark: #5366c9;
+
+  /* 毛玻璃背景 */
+  --pixel-glass-bg: rgba(225, 233, 255, 0.48);
+  --pixel-glass-bg-hover: rgba(232, 238, 255, 0.62);
+  --pixel-glass-bg-strong: rgba(235, 239, 255, 0.76);
+  --pixel-glass-bg-sidebar: rgba(235, 239, 255, 0.68);
+  --pixel-glass-bg-nav: rgba(230, 235, 255, 0.72);
+
+  /* 玻璃边框 */
+  --pixel-glass-border: rgba(255, 255, 255, 0.65);
+
+  /* 阴影 */
+  --pixel-shadow: 0 8px 28px rgba(28, 39, 91, 0.13);
+
+  --pixel-shadow-hover: 0 12px 32px rgba(28, 39, 91, 0.17);
+
+  /* 圆角 */
+  --pixel-radius: 14px;
+  --pixel-radius-small: 10px;
+
+  /* 毛玻璃模糊 */
+  --pixel-glass-blur: 14px;
+}
+
+/* =========================================================
+   02. 全局主题色
+   ========================================================= */
+
+/* 全局链接 */
+a {
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--pixel-primary) !important;
+}
+
+/* 文章正文链接 */
+#article-container a,
+#post a,
+#page a {
+  color: var(--pixel-primary);
+}
+
+#article-container a:hover,
+#post a:hover,
+#page a:hover {
+  color: var(--pixel-primary-light);
+}
+
+/* =========================================================
+   03. 首页文章列表 - 半透明毛玻璃
+   ========================================================= */
+
+/*
+   这里是整个网站最重要的视觉效果。
+
+   透明度 0.48：
+   文章卡片能够明显透出后面的星空背景。
+
+   backdrop-filter：
+   让卡片后面的背景产生模糊效果。
+*/
+
+#recent-posts .recent-post-item,
+#recent-posts > .recent-post-item {
+  background: var(--pixel-glass-bg) !important;
+  background-color: var(--pixel-glass-bg) !important;
+
+  border: 1px solid var(--pixel-glass-border);
+  border-radius: var(--pixel-radius);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: var(--pixel-shadow);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* 文章卡片内部信息区域保持透明 */
+#recent-posts .recent-post-item .recent-post-info {
+  background: transparent !important;
+}
+
+/* 鼠标悬停 */
+#recent-posts .recent-post-item:hover {
+  background: var(--pixel-glass-bg-hover) !important;
+
+  border-color: rgba(255, 255, 255, 0.85);
+
+  box-shadow: var(--pixel-shadow-hover);
+
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   04. 文章详情页和独立页面
+   ========================================================= */
+
+#post,
+#page {
+  background: var(--pixel-glass-bg-strong) !important;
+
+  border: 1px solid var(--pixel-glass-border);
+  border-radius: var(--pixel-radius);
+
+  backdrop-filter: blur(var(--pixel-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pixel-glass-blur));
+
+  box-shadow: var(--pixel-shadow);
+}
+
+/* =========================================================
+   05. 侧边栏卡片
+   ========================================================= */
+
+#aside-content .card-widget {
+  background: var(--pixel-glass-bg-sidebar) !important;
+
+  border: 1px solid var(--pixel-glass-border);
+  border-radius: var(--pixel-radius);
+
+  backdrop-filter: blur(var(--pixel-glass-blur));
+  -webkit-backdrop-filter: blur(var(--pixel-glass-blur));
+
+  box-shadow: var(--pixel-shadow);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* 侧边栏悬停 */
+#aside-content .card-widget:hover {
+  box-shadow: var(--pixel-shadow-hover);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================================
+   06. 顶部导航栏
+   ========================================================= */
+
+/* 导航栏基础过渡 */
+#nav {
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* 页面滚动后固定的导航栏 */
+#page-header.nav-fixed #nav {
+  background: var(--pixel-glass-bg-nav) !important;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 4px 20px rgba(28, 39, 91, 0.08);
+}
+
+/* 导航链接悬停 */
+#nav a:hover {
+  color: var(--pixel-primary) !important;
+}
+
+/* =========================================================
+   07. 文章标题和文章列表文字
+   ========================================================= */
+
+/* 首页文章标题 */
+#recent-posts .recent-post-item .post-title {
+  transition: color 0.2s ease;
+}
+
+#recent-posts .recent-post-item .post-title:hover {
+  color: var(--pixel-primary);
+}
+
+/* =========================================================
+   08. 文章目录
+   ========================================================= */
+
+/* 当前阅读位置 */
+#aside-content #card-toc .toc-content .toc-link.active {
+  color: var(--pixel-primary);
+
+  border-left-color: var(--pixel-primary);
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   09. 分页
+   ========================================================= */
+
+/* 当前页 */
+#pagination .page-number.current {
+  background: var(--pixel-primary);
+  border-radius: 8px;
+}
+
+/* 其他分页悬停 */
+#pagination .page-number:not(.current):hover,
+#pagination .extend:hover {
+  color: var(--pixel-primary);
+}
+
+/* =========================================================
+   10. 代码块
+   ========================================================= */
+
+#article-container figure.highlight,
+#article-container pre {
+  border-radius: var(--pixel-radius-small);
+  overflow: hidden;
+}
+
+/* =========================================================
+   11. 文章图片
+   ========================================================= */
+
+#article-container img {
+  border-radius: var(--pixel-radius-small);
+}
+
+/* =========================================================
+   12. 文章标签
+   ========================================================= */
+
+#article-container .tag-Link {
+  border-radius: 6px;
+}
+
+/* =========================================================
+   13. 个人头像
+   ========================================================= */
+
+#aside-content .card-info .avatar-img {
+  border-radius: 50%;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.3s ease;
+}
+
+#aside-content .card-info .avatar-img:hover {
+  transform: rotate(8deg) scale(1.04);
+}
+
+/* =========================================================
+   14. 页脚
+   ========================================================= */
+
+#footer {
+  background: rgba(230, 235, 255, 0.38);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================================
+   15. 移动端适配
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+  :root {
+    --pixel-glass-blur: 10px;
+  }
+
+  /* 移动端文章卡片略微提高不透明度 */
+  #recent-posts .recent-post-item,
+  #recent-posts > .recent-post-item {
+    background: rgba(225, 233, 255, 0.68) !important;
+    background-color: rgba(225, 233, 255, 0.68) !important;
+  }
+
+  /* 移动端侧边栏 */
+  #aside-content .card-widget {
+    background: rgba(235, 239, 255, 0.76) !important;
+  }
+
+  /* 移动端关闭卡片位移动画 */
+  #recent-posts .recent-post-item:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   16. 浏览器兼容
+   ========================================================= */
+
+/*
+   不支持 backdrop-filter 的浏览器，
+   使用更高的不透明度保证内容可读。
+*/
+
+@supports not (backdrop-filter: blur(10px)) {
+  #recent-posts .recent-post-item,
+  #recent-posts > .recent-post-item {
+    background: rgba(225, 233, 255, 0.88) !important;
+  }
+
+  #post,
+  #page {
+    background: rgba(239, 241, 255, 0.92) !important;
+  }
+
+  #aside-content .card-widget {
+    background: rgba(235, 239, 255, 0.92) !important;
+  }
+
+  #page-header.nav-fixed #nav {
+    background: rgba(230, 235, 255, 0.94) !important;
+  }
+}
+
+/* =========================================================
+   样式结束
+   ========================================================= */
